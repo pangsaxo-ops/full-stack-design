@@ -1,0 +1,1090 @@
+<title>iOS — Component Gallery</title>
+
+<style>
+/* ============================================================
+   iOS / Apple HIG — SYSTEM TOKENS
+   Values are Apple's published system colors and text styles.
+   ============================================================ */
+:root {
+  color-scheme: light;
+
+  /* --- System colors (light) --- */
+  --ios-blue:   #007AFF;
+  --ios-green:  #34C759;
+  --ios-indigo: #5856D6;
+  --ios-orange: #FF9500;
+  --ios-pink:   #FF2D55;
+  --ios-purple: #AF52DE;
+  --ios-red:    #FF3B30;
+  --ios-teal:   #30B0C7;
+  --ios-yellow: #FFCC00;
+
+  /* --- Grays --- */
+  --ios-gray:  #8E8E93;
+  --ios-gray2: #AEAEB2;
+  --ios-gray3: #C7C7CC;
+  --ios-gray4: #D1D1D6;
+  --ios-gray5: #E5E5EA;
+  --ios-gray6: #F2F2F7;
+
+  /* --- Backgrounds --- */
+  --ios-bg:                    #FFFFFF;
+  --ios-bg-secondary:          #F2F2F7;
+  --ios-bg-tertiary:           #FFFFFF;
+  --ios-grouped-bg:            #F2F2F7;
+  --ios-grouped-bg-secondary:  #FFFFFF;
+
+  /* --- Labels: semantic alpha over the background --- */
+  --ios-label:            rgba(0,0,0,1);
+  --ios-label-secondary:  rgba(60,60,67,0.60);
+  --ios-label-tertiary:   rgba(60,60,67,0.30);
+  --ios-label-quaternary: rgba(60,60,67,0.18);
+
+  /* --- Separators --- */
+  --ios-separator:        rgba(60,60,67,0.29);
+  --ios-separator-opaque: #C6C6C8;
+
+  /* --- Fills --- */
+  --ios-fill:            rgba(120,120,128,0.20);
+  --ios-fill-secondary:  rgba(120,120,128,0.16);
+  --ios-fill-tertiary:   rgba(120,120,128,0.12);
+  --ios-fill-quaternary: rgba(120,120,128,0.08);
+
+  /* --- Materials (vibrancy) --- */
+  --ios-material-thick:  rgba(255,255,255,0.80);
+  --ios-material-thin:   rgba(255,255,255,0.70);
+  --ios-material-alert:  rgba(242,242,247,0.82);
+
+  /* --- Radii. iOS uses continuous ("squircle") corners; CSS only has
+         circular ones, so these are the closest approximation. --- */
+  --ios-radius-cell:   10px;
+  --ios-radius-card:   16px;
+  --ios-radius-alert:  14px;
+  --ios-radius-field:  10px;
+  --ios-radius-capsule: 9999px;
+
+  /* SF Pro resolves natively on Apple platforms via -apple-system. */
+  --ios-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+              "Helvetica Neue", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --ios-blue:   #0A84FF;
+    --ios-green:  #30D158;
+    --ios-indigo: #5E5CE6;
+    --ios-orange: #FF9F0A;
+    --ios-pink:   #FF375F;
+    --ios-purple: #BF5AF2;
+    --ios-red:    #FF453A;
+    --ios-teal:   #40C8E0;
+    --ios-yellow: #FFD60A;
+
+    --ios-gray:  #8E8E93;
+    --ios-gray2: #636366;
+    --ios-gray3: #48484A;
+    --ios-gray4: #3A3A3C;
+    --ios-gray5: #2C2C2E;
+    --ios-gray6: #1C1C1E;
+
+    --ios-bg:                   #000000;
+    --ios-bg-secondary:         #1C1C1E;
+    --ios-bg-tertiary:          #2C2C2E;
+    --ios-grouped-bg:           #000000;
+    --ios-grouped-bg-secondary: #1C1C1E;
+
+    --ios-label:            rgba(255,255,255,1);
+    --ios-label-secondary:  rgba(235,235,245,0.60);
+    --ios-label-tertiary:   rgba(235,235,245,0.30);
+    --ios-label-quaternary: rgba(235,235,245,0.18);
+
+    --ios-separator:        rgba(84,84,88,0.65);
+    --ios-separator-opaque: #38383A;
+
+    --ios-fill:            rgba(120,120,128,0.36);
+    --ios-fill-secondary:  rgba(120,120,128,0.32);
+    --ios-fill-tertiary:   rgba(120,120,128,0.24);
+    --ios-fill-quaternary: rgba(120,120,128,0.18);
+
+    --ios-material-thick: rgba(30,30,30,0.80);
+    --ios-material-thin:  rgba(30,30,30,0.70);
+    --ios-material-alert: rgba(40,40,42,0.82);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ios-blue:   #0A84FF;
+  --ios-green:  #30D158;
+  --ios-indigo: #5E5CE6;
+  --ios-orange: #FF9F0A;
+  --ios-pink:   #FF375F;
+  --ios-purple: #BF5AF2;
+  --ios-red:    #FF453A;
+  --ios-teal:   #40C8E0;
+  --ios-yellow: #FFD60A;
+
+  --ios-gray:  #8E8E93;
+  --ios-gray2: #636366;
+  --ios-gray3: #48484A;
+  --ios-gray4: #3A3A3C;
+  --ios-gray5: #2C2C2E;
+  --ios-gray6: #1C1C1E;
+
+  --ios-bg:                   #000000;
+  --ios-bg-secondary:         #1C1C1E;
+  --ios-bg-tertiary:          #2C2C2E;
+  --ios-grouped-bg:           #000000;
+  --ios-grouped-bg-secondary: #1C1C1E;
+
+  --ios-label:            rgba(255,255,255,1);
+  --ios-label-secondary:  rgba(235,235,245,0.60);
+  --ios-label-tertiary:   rgba(235,235,245,0.30);
+  --ios-label-quaternary: rgba(235,235,245,0.18);
+
+  --ios-separator:        rgba(84,84,88,0.65);
+  --ios-separator-opaque: #38383A;
+
+  --ios-fill:            rgba(120,120,128,0.36);
+  --ios-fill-secondary:  rgba(120,120,128,0.32);
+  --ios-fill-tertiary:   rgba(120,120,128,0.24);
+  --ios-fill-quaternary: rgba(120,120,128,0.18);
+
+  --ios-material-thick: rgba(30,30,30,0.80);
+  --ios-material-thin:  rgba(30,30,30,0.70);
+  --ios-material-alert: rgba(40,40,42,0.82);
+}
+
+/* ============================================================
+   DYNAMIC TYPE — the iOS text styles at their default sizes
+   ============================================================ */
+.ios-large-title { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: 0.374px; }
+.ios-title1      { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: 0.364px; }
+.ios-title2      { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: 0.35px; }
+.ios-title3      { font-size: 20px; line-height: 25px; font-weight: 600; letter-spacing: 0.38px; }
+.ios-headline    { font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.408px; }
+.ios-body        { font-size: 17px; line-height: 22px; font-weight: 400; letter-spacing: -0.408px; }
+.ios-callout     { font-size: 16px; line-height: 21px; font-weight: 400; letter-spacing: -0.32px; }
+.ios-subhead     { font-size: 15px; line-height: 20px; font-weight: 400; letter-spacing: -0.24px; }
+.ios-footnote    { font-size: 13px; line-height: 18px; font-weight: 400; letter-spacing: -0.078px; }
+.ios-caption1    { font-size: 12px; line-height: 16px; font-weight: 400; letter-spacing: 0; }
+.ios-caption2    { font-size: 11px; line-height: 13px; font-weight: 400; letter-spacing: 0.066px; }
+
+/* ============================================================
+   BASE
+   ============================================================ */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ios-gray6);
+  color: var(--ios-label);
+  font-family: var(--ios-font);
+  font-size: 17px;
+  line-height: 22px;
+  letter-spacing: -0.408px;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; font-weight: inherit; }
+p { margin: 0; }
+button { font-family: inherit; }
+
+:where(button, a, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--ios-blue);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ============================================================
+   DEVICE COLUMN
+   iOS components are laid out for a phone-width column (430pt
+   on the largest iPhone); showing them full-bleed misrepresents them.
+   ============================================================ */
+.stage {
+  min-height: 100vh;
+  display: flex; justify-content: center;
+  padding: 24px 16px 40px;
+}
+.device {
+  width: 100%; max-width: 430px;
+  background: var(--ios-grouped-bg);
+  border-radius: 44px;
+  border: 1px solid var(--ios-separator);
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 20px 60px rgb(0 0 0 / .18), 0 2px 8px rgb(0 0 0 / .08);
+  display: flex; flex-direction: column;
+  height: calc(100vh - 64px);
+  min-height: 720px;
+}
+@media (max-width: 480px) {
+  .stage { padding: 0; }
+  .device { border-radius: 0; border: 0; height: 100vh; min-height: 0; box-shadow: none; }
+}
+
+/* Status bar */
+.ios-status-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 32px 4px;
+  font-size: 15px; font-weight: 600; letter-spacing: -0.24px;
+  background: var(--ios-material-thick);
+  flex: none;
+}
+.ios-status-bar__right { display: flex; align-items: center; gap: 5px; }
+
+/* Navigation bar with large title */
+.ios-nav {
+  background: var(--ios-material-thick);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  flex: none;
+  border-bottom: 0.5px solid transparent;
+  transition: border-color 200ms ease;
+}
+.ios-nav[data-scrolled="true"] { border-bottom-color: var(--ios-separator); }
+.ios-nav__bar {
+  height: 44px;
+  display: flex; align-items: center; gap: 4px;
+  padding: 0 8px 0 16px;
+}
+.ios-nav__back {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: none; border: 0; padding: 4px 6px 4px 0;
+  color: var(--ios-blue); font-size: 17px; letter-spacing: -0.408px; cursor: pointer;
+}
+.ios-nav__spacer { flex: 1; }
+.ios-nav__action {
+  background: none; border: 0; cursor: pointer;
+  color: var(--ios-blue); font-size: 17px; letter-spacing: -0.408px;
+  padding: 4px 8px; min-height: 44px;
+  display: inline-flex; align-items: center;
+}
+.ios-nav__large { padding: 0 16px 8px; }
+
+/* Search field */
+.ios-search { padding: 0 16px 12px; }
+.ios-search__box {
+  display: flex; align-items: center; gap: 6px;
+  height: 36px; padding: 0 8px;
+  background: var(--ios-fill-tertiary);
+  border-radius: var(--ios-radius-field);
+  color: var(--ios-label-secondary);
+}
+.ios-search__box input {
+  flex: 1; min-width: 0;
+  background: none; border: 0; outline: none;
+  font-family: inherit; font-size: 17px; letter-spacing: -0.408px;
+  color: var(--ios-label);
+}
+.ios-search__box input::placeholder { color: var(--ios-label-secondary); }
+
+/* Scrollable content */
+.ios-scroll {
+  flex: 1; overflow-y: auto;
+  padding: 8px 16px 24px;
+  display: flex; flex-direction: column; gap: 28px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ============================================================
+   GROUPED LIST — the signature iOS structure
+   ============================================================ */
+.ios-section { display: flex; flex-direction: column; gap: 7px; }
+.ios-section__header {
+  padding: 0 16px;
+  color: var(--ios-label-secondary);
+  font-size: 13px; line-height: 18px; letter-spacing: -0.078px;
+}
+.ios-section__footer {
+  padding: 0 16px;
+  color: var(--ios-label-secondary);
+  font-size: 13px; line-height: 18px; letter-spacing: -0.078px;
+}
+.ios-group {
+  background: var(--ios-grouped-bg-secondary);
+  border-radius: var(--ios-radius-cell);
+  overflow: hidden;
+}
+.ios-group--plain { padding: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* Cell */
+.ios-cell {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 44px;                  /* HIG minimum touch target */
+  padding: 11px 16px;
+  background: transparent;
+  border: 0; width: 100%;
+  color: inherit; text-align: start;
+  font-family: inherit; font-size: 17px; letter-spacing: -0.408px;
+  position: relative;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ios-cell--static { cursor: default; }
+.ios-cell:active:not(.ios-cell--static) { background: var(--ios-fill-quaternary); }
+
+/* Separator: inset to align with the text, not the cell edge */
+.ios-cell + .ios-cell::before,
+.ios-cell + .ios-cell-wrap::before {
+  content: "";
+  position: absolute; top: 0;
+  inset-inline-start: 16px; inset-inline-end: 0;
+  height: 0.5px; background: var(--ios-separator);
+}
+.ios-cell--inset-icon + .ios-cell--inset-icon::before { inset-inline-start: 60px; }
+
+.ios-cell__icon {
+  display: grid; place-items: center;
+  width: 29px; height: 29px; flex: none;
+  border-radius: 7px;
+  color: #fff;
+}
+.ios-cell__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ios-cell__sub { color: var(--ios-label-secondary); font-size: 13px; line-height: 18px; letter-spacing: -0.078px; }
+.ios-cell__value { color: var(--ios-label-secondary); flex: none; }
+.ios-cell__chevron { color: var(--ios-label-tertiary); flex: none; display: grid; place-items: center; }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.ios-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 11px 20px;
+  border: 0; border-radius: var(--ios-radius-capsule);
+  font-size: 17px; font-weight: 600; letter-spacing: -0.408px; line-height: 22px;
+  cursor: pointer;
+  transition: opacity 100ms ease, transform 100ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.ios-button:active { opacity: .4; }        /* iOS dims on press rather than tinting */
+.ios-button--filled { background: var(--ios-blue); color: #fff; }
+.ios-button--tinted {
+  background: color-mix(in srgb, var(--ios-blue) 15%, transparent);
+  color: var(--ios-blue);
+}
+.ios-button--gray { background: var(--ios-fill-tertiary); color: var(--ios-blue); }
+.ios-button--plain { background: none; color: var(--ios-blue); padding: 11px 8px; font-weight: 400; }
+.ios-button--destructive { background: var(--ios-red); color: #fff; }
+.ios-button--rounded { border-radius: 12px; }
+.ios-button:disabled { opacity: .3; cursor: not-allowed; }
+.ios-button--small { min-height: 34px; padding: 7px 14px; font-size: 15px; letter-spacing: -0.24px; }
+
+/* ============================================================
+   SWITCH — 51×31pt, thumb 27pt
+   ============================================================ */
+.ios-switch { position: relative; display: inline-flex; flex: none; }
+.ios-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.ios-switch__track {
+  width: 51px; height: 31px; flex: none;
+  border-radius: var(--ios-radius-capsule);
+  background: var(--ios-fill-secondary);
+  transition: background 250ms cubic-bezier(.4,.0,.2,1);
+  cursor: pointer;
+  position: relative;
+}
+.ios-switch__thumb {
+  position: absolute; top: 2px; inset-inline-start: 2px;
+  width: 27px; height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 8px rgb(0 0 0 / .15), 0 1px 1px rgb(0 0 0 / .16);
+  transition: transform 250ms cubic-bezier(.4,.0,.2,1);
+}
+.ios-switch input:checked + .ios-switch__track { background: var(--ios-green); }
+.ios-switch input:checked + .ios-switch__track .ios-switch__thumb { transform: translateX(20px); }
+.ios-switch input:focus-visible + .ios-switch__track { outline: 3px solid var(--ios-blue); outline-offset: 2px; }
+
+/* ============================================================
+   SEGMENTED CONTROL — sliding pill on a filled track
+   ============================================================ */
+.ios-segmented {
+  position: relative;
+  display: flex;
+  background: var(--ios-fill-secondary);
+  border-radius: 9px;
+  padding: 2px;
+  width: 100%;
+}
+.ios-segmented__thumb {
+  position: absolute; top: 2px; bottom: 2px;
+  border-radius: 7px;
+  background: var(--ios-bg);
+  box-shadow: 0 3px 8px rgb(0 0 0 / .12), 0 1px 1px rgb(0 0 0 / .04);
+  transition: transform 250ms cubic-bezier(.4,.0,.2,1), width 250ms cubic-bezier(.4,.0,.2,1);
+  z-index: 0;
+}
+:root[data-theme="dark"] .ios-segmented__thumb { background: var(--ios-gray2); }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .ios-segmented__thumb { background: var(--ios-gray2); }
+}
+.ios-segmented button {
+  position: relative; z-index: 1;
+  flex: 1; min-height: 28px;
+  background: none; border: 0; cursor: pointer;
+  color: var(--ios-label);
+  font-size: 13px; font-weight: 500; letter-spacing: -0.078px;
+  padding: 6px 8px;
+}
+.ios-segmented button[aria-selected="true"] { font-weight: 600; }
+
+/* ============================================================
+   SLIDER & STEPPER
+   ============================================================ */
+.ios-slider-row { display: flex; align-items: center; gap: 12px; width: 100%; }
+.ios-slider {
+  flex: 1; -webkit-appearance: none; appearance: none;
+  background: none; height: 28px; cursor: pointer;
+}
+.ios-slider::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 2px;
+  background: linear-gradient(to right, var(--ios-blue) var(--pct, 60%), var(--ios-fill) var(--pct, 60%));
+}
+.ios-slider::-moz-range-track { height: 4px; border-radius: 2px; background: var(--ios-fill); }
+.ios-slider::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--ios-blue); }
+.ios-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 28px; height: 28px; margin-top: -12px;
+  border-radius: 50%; background: #fff;
+  box-shadow: 0 3px 8px rgb(0 0 0 / .15), 0 1px 1px rgb(0 0 0 / .16);
+}
+.ios-slider::-moz-range-thumb {
+  width: 28px; height: 28px; border: 0;
+  border-radius: 50%; background: #fff;
+  box-shadow: 0 3px 8px rgb(0 0 0 / .15);
+}
+
+.ios-stepper {
+  display: inline-flex; flex: none;
+  background: var(--ios-fill-secondary);
+  border-radius: 8px; overflow: hidden;
+}
+.ios-stepper button {
+  width: 47px; min-height: 32px;
+  background: none; border: 0; cursor: pointer;
+  color: var(--ios-label);
+  display: grid; place-items: center;
+}
+.ios-stepper button:active { background: var(--ios-fill); }
+.ios-stepper button:disabled { opacity: .3; cursor: not-allowed; }
+.ios-stepper__divider { width: 0.5px; background: var(--ios-separator); margin: 6px 0; }
+
+/* ============================================================
+   BADGE / PROGRESS / ACTIVITY
+   ============================================================ */
+.ios-badge {
+  min-width: 20px; height: 20px; padding: 0 6px;
+  display: inline-grid; place-items: center;
+  border-radius: var(--ios-radius-capsule);
+  background: var(--ios-red); color: #fff;
+  font-size: 13px; font-weight: 600; letter-spacing: -0.078px;
+}
+.ios-progress { width: 100%; height: 4px; border-radius: 2px; background: var(--ios-fill); overflow: hidden; }
+.ios-progress__fill { height: 100%; background: var(--ios-blue); border-radius: inherit; }
+
+.ios-spinner { width: 20px; height: 20px; position: relative; flex: none; }
+.ios-spinner span {
+  position: absolute; inset-inline-start: 46%; top: 0;
+  width: 8%; height: 26%;
+  background: var(--ios-label-tertiary);
+  border-radius: 2px;
+  transform-origin: center 192%;
+  animation: ios-spin 1s steps(8) infinite;
+}
+@keyframes ios-spin { to { opacity: .15; } }
+
+/* ============================================================
+   TAB BAR
+   ============================================================ */
+.ios-tabbar {
+  flex: none;
+  display: flex;
+  padding: 6px 0 10px;
+  background: var(--ios-material-thin);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-top: 0.5px solid var(--ios-separator);
+}
+.ios-tab {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: none; border: 0; cursor: pointer;
+  color: var(--ios-label-secondary);
+  padding: 2px 0;
+  min-height: 44px;
+}
+.ios-tab[aria-current="page"] { color: var(--ios-blue); }
+.ios-tab__label { font-size: 10px; line-height: 12px; font-weight: 500; letter-spacing: 0.12px; }
+.ios-tab__icon-wrap { position: relative; }
+.ios-tab__badge {
+  position: absolute; top: -4px; inset-inline-start: 12px;
+  min-width: 17px; height: 17px; padding: 0 5px;
+  display: grid; place-items: center;
+  border-radius: var(--ios-radius-capsule);
+  background: var(--ios-red); color: #fff;
+  font-size: 11px; font-weight: 600; letter-spacing: 0;
+}
+
+/* ============================================================
+   ALERT & ACTION SHEET
+   ============================================================ */
+.ios-scrim {
+  position: absolute; inset: 0; z-index: 50;
+  background: rgb(0 0 0 / .2);
+  display: grid; place-items: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 200ms ease;
+}
+.ios-scrim[data-open="true"] { opacity: 1; pointer-events: auto; }
+
+/* Alert: 270pt wide, vibrant material, hairline-divided buttons */
+.ios-alert {
+  width: 270px;
+  border-radius: var(--ios-radius-alert);
+  background: var(--ios-material-alert);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  overflow: hidden;
+  transform: scale(1.12); opacity: 0;
+  transition: transform 200ms cubic-bezier(.2,.9,.3,1.1), opacity 200ms ease;
+}
+.ios-scrim[data-open="true"] .ios-alert { transform: scale(1); opacity: 1; }
+.ios-alert__content { padding: 19px 16px 20px; text-align: center; display: flex; flex-direction: column; gap: 4px; }
+.ios-alert__title { font-size: 17px; font-weight: 600; letter-spacing: -0.408px; }
+.ios-alert__message { font-size: 13px; line-height: 18px; letter-spacing: -0.078px; }
+.ios-alert__actions { display: flex; border-top: 0.5px solid var(--ios-separator); }
+.ios-alert__actions--stacked { flex-direction: column; }
+.ios-alert__button {
+  flex: 1; min-height: 44px;
+  background: none; border: 0; cursor: pointer;
+  color: var(--ios-blue);
+  font-size: 17px; letter-spacing: -0.408px;
+}
+.ios-alert__button + .ios-alert__button { border-inline-start: 0.5px solid var(--ios-separator); }
+.ios-alert__actions--stacked .ios-alert__button + .ios-alert__button {
+  border-inline-start: 0; border-top: 0.5px solid var(--ios-separator);
+}
+.ios-alert__button--default { font-weight: 600; }
+.ios-alert__button--destructive { color: var(--ios-red); }
+.ios-alert__button:active { background: var(--ios-fill-quaternary); }
+
+/* Action sheet: bottom-anchored, cancel detached */
+.ios-sheet-scrim {
+  position: absolute; inset: 0; z-index: 55;
+  background: rgb(0 0 0 / .2);
+  display: flex; align-items: flex-end;
+  padding: 8px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 250ms ease;
+}
+.ios-sheet-scrim[data-open="true"] { opacity: 1; pointer-events: auto; }
+.ios-sheet { width: 100%; display: flex; flex-direction: column; gap: 8px;
+  transform: translateY(16px);
+  transition: transform 300ms cubic-bezier(.2,.9,.3,1);
+}
+.ios-sheet-scrim[data-open="true"] .ios-sheet { transform: translateY(0); }
+.ios-sheet__group {
+  border-radius: var(--ios-radius-alert);
+  background: var(--ios-material-alert);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.ios-sheet__title {
+  padding: 14px 16px; text-align: center;
+  color: var(--ios-label-secondary);
+  font-size: 13px; line-height: 18px; letter-spacing: -0.078px;
+  border-bottom: 0.5px solid var(--ios-separator);
+}
+.ios-sheet__button {
+  min-height: 57px;
+  background: none; border: 0; cursor: pointer;
+  color: var(--ios-blue);
+  font-size: 20px; letter-spacing: 0.38px;
+}
+.ios-sheet__button + .ios-sheet__button { border-top: 0.5px solid var(--ios-separator); }
+.ios-sheet__button--destructive { color: var(--ios-red); }
+.ios-sheet__button--cancel { font-weight: 600; }
+.ios-sheet__button:active { background: var(--ios-fill-quaternary); }
+
+/* Context menu */
+.ios-context-menu {
+  position: absolute; z-index: 45;
+  top: calc(100% + 6px); inset-inline-start: 0;
+  width: 250px;
+  border-radius: var(--ios-radius-alert);
+  background: var(--ios-material-alert);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 10px 40px rgb(0 0 0 / .22);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.ios-context-menu[hidden] { display: none; }
+.ios-context-menu button {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 44px; padding: 11px 16px;
+  background: none; border: 0; cursor: pointer;
+  color: var(--ios-label);
+  font-size: 17px; letter-spacing: -0.408px; text-align: start;
+}
+.ios-context-menu button + button { border-top: 0.5px solid var(--ios-separator); }
+.ios-context-menu button:active { background: var(--ios-fill-quaternary); }
+.ios-context-menu button.destructive { color: var(--ios-red); }
+</style>
+
+<div class="stage">
+  <div class="device">
+
+    <!-- ===================== STATUS BAR ===================== -->
+    <div class="ios-status-bar" aria-hidden="true">
+      <span>9:41</span>
+      <span class="ios-status-bar__right">
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7.5" width="3" height="3.5" rx="1"/><rect x="4.6" y="5.5" width="3" height="5.5" rx="1"/><rect x="9.2" y="3" width="3" height="8" rx="1"/><rect x="13.8" y="0" width="3" height="11" rx="1"/></svg>
+        <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><path d="M8 10.5 6 8.3a2.9 2.9 0 0 1 4 0zM8 2.4a7.6 7.6 0 0 0-5.3 2.1L1.3 3.1a9.6 9.6 0 0 1 13.4 0l-1.4 1.4A7.6 7.6 0 0 0 8 2.4m0 3.1c-1.2 0-2.3.4-3.1 1.2L3.5 5.3a6.4 6.4 0 0 1 9 0L11.1 6.7A4.4 4.4 0 0 0 8 5.5"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.2" stroke="currentColor" opacity=".35"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><path d="M23 4.2v3.6a2 2 0 0 0 0-3.6" fill="currentColor" opacity=".4"/></svg>
+      </span>
+    </div>
+
+    <!-- ===================== NAV BAR ===================== -->
+    <div class="ios-nav" id="nav">
+      <div class="ios-nav__bar">
+        <button class="ios-nav__back" type="button">
+          <svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg>
+          Design
+        </button>
+        <div class="ios-nav__spacer"></div>
+        <button class="ios-nav__action" id="themeToggle" type="button" aria-label="Switch to dark appearance">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.2M12 20.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M1.5 12h2.2M20.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+        </button>
+        <button class="ios-nav__action" id="menuBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="ctxMenu" aria-label="More options">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><circle cx="8" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+      <div class="ios-nav__large">
+        <h1 class="ios-large-title">Components</h1>
+      </div>
+      <div class="ios-search">
+        <label class="sr-only" for="search">Search components</label>
+        <div class="ios-search__box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <input id="search" type="search" placeholder="Search" autocomplete="off">
+        </div>
+      </div>
+    </div>
+
+    <!-- Context menu lives near the nav so it anchors visually -->
+    <div style="position:relative;">
+      <div class="ios-context-menu" id="ctxMenu" role="menu" hidden style="inset-inline-start:auto; inset-inline-end:12px; top:4px;">
+        <button role="menuitem" type="button">
+          Pin to Top
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 3h6l-1 7 3 3H7l3-3z"/></svg>
+        </button>
+        <button role="menuitem" type="button">
+          Duplicate
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        </button>
+        <button role="menuitem" class="destructive" type="button">
+          Delete
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================== SCROLLING CONTENT ===================== -->
+    <div class="ios-scroll" id="scroll">
+
+      <!-- Buttons -->
+      <section class="ios-section">
+        <div class="ios-section__header">Buttons</div>
+        <div class="ios-group ios-group--plain">
+          <button class="ios-button ios-button--filled" type="button">Filled</button>
+          <button class="ios-button ios-button--tinted" type="button">Tinted</button>
+          <button class="ios-button ios-button--gray" type="button">Gray</button>
+          <button class="ios-button ios-button--plain" type="button">Plain</button>
+          <button class="ios-button ios-button--destructive" type="button">Delete</button>
+          <button class="ios-button ios-button--filled ios-button--rounded ios-button--small" type="button">Small rounded</button>
+          <button class="ios-button ios-button--filled" type="button" disabled>Disabled</button>
+        </div>
+        <div class="ios-section__footer">Buttons dim to 40% opacity while pressed rather than changing color. Every control here meets the 44×44pt minimum touch target.</div>
+      </section>
+
+      <!-- Segmented control -->
+      <section class="ios-section">
+        <div class="ios-section__header">Segmented control</div>
+        <div class="ios-group ios-group--plain">
+          <div class="ios-segmented" role="tablist" aria-label="Time range" id="segmented">
+            <span class="ios-segmented__thumb" aria-hidden="true"></span>
+            <button role="tab" aria-selected="true" type="button">Day</button>
+            <button role="tab" aria-selected="false" type="button">Week</button>
+            <button role="tab" aria-selected="false" type="button">Month</button>
+            <button role="tab" aria-selected="false" type="button">Year</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grouped list with controls -->
+      <section class="ios-section">
+        <div class="ios-section__header">Settings list</div>
+        <div class="ios-group">
+          <div class="ios-cell ios-cell--static ios-cell--inset-icon">
+            <span class="ios-cell__icon" style="background: var(--ios-green);" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 12 19l7-13"/></svg>
+            </span>
+            <span class="ios-cell__body"><span>Auto-publish</span></span>
+            <label class="ios-switch">
+              <input type="checkbox" checked>
+              <span class="ios-switch__track"><span class="ios-switch__thumb"></span></span>
+              <span class="sr-only">Auto-publish</span>
+            </label>
+          </div>
+          <div class="ios-cell ios-cell--static ios-cell--inset-icon">
+            <span class="ios-cell__icon" style="background: var(--ios-orange);" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            </span>
+            <span class="ios-cell__body"><span>Notifications</span></span>
+            <label class="ios-switch">
+              <input type="checkbox">
+              <span class="ios-switch__track"><span class="ios-switch__thumb"></span></span>
+              <span class="sr-only">Notifications</span>
+            </label>
+          </div>
+          <button class="ios-cell ios-cell--inset-icon" type="button">
+            <span class="ios-cell__icon" style="background: var(--ios-blue);" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1v.3a2 2 0 1 1-4 0V21a1.6 1.6 0 0 0-2.8-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3 15H2.7a2 2 0 1 1 0-4H3a1.6 1.6 0 0 0 1.1-2.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9 3.3V3a2 2 0 1 1 4 0v.3a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.6 1.6 0 0 0 21 9h.3a2 2 0 1 1 0 4H21a1.6 1.6 0 0 0-1.6 2z"/></svg>
+            </span>
+            <span class="ios-cell__body"><span>Build settings</span></span>
+            <span class="ios-cell__value">Automatic</span>
+            <span class="ios-cell__chevron" aria-hidden="true">
+              <svg width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5-5 5"/></svg>
+            </span>
+          </button>
+          <button class="ios-cell ios-cell--inset-icon" type="button">
+            <span class="ios-cell__icon" style="background: var(--ios-purple);" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </span>
+            <span class="ios-cell__body">
+              <span>Component library</span>
+              <span class="ios-cell__sub">42 published · 3 drafts</span>
+            </span>
+            <span class="ios-cell__chevron" aria-hidden="true">
+              <svg width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5-5 5"/></svg>
+            </span>
+          </button>
+        </div>
+        <div class="ios-section__footer">Separators inset to align with the label rather than the cell edge — the detail that makes a list read as iOS.</div>
+      </section>
+
+      <!-- Selection list -->
+      <section class="ios-section">
+        <div class="ios-section__header">Selection</div>
+        <div class="ios-group" role="radiogroup" aria-label="Appearance">
+          <button class="ios-cell" type="button" role="radio" aria-checked="true" data-select>
+            <span class="ios-cell__body"><span>Match system</span></span>
+            <span class="ios-cell__check" style="color: var(--ios-blue);" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+          </button>
+          <button class="ios-cell" type="button" role="radio" aria-checked="false" data-select>
+            <span class="ios-cell__body"><span>Always light</span></span>
+            <span class="ios-cell__check" style="color: var(--ios-blue); visibility:hidden;" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+          </button>
+          <button class="ios-cell" type="button" role="radio" aria-checked="false" data-select>
+            <span class="ios-cell__body"><span>Always dark</span></span>
+            <span class="ios-cell__check" style="color: var(--ios-blue); visibility:hidden;" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Slider, stepper, progress -->
+      <section class="ios-section">
+        <div class="ios-section__header">Value controls</div>
+        <div class="ios-group">
+          <div class="ios-cell ios-cell--static">
+            <span class="ios-slider-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color: var(--ios-label-secondary); flex:none;" aria-hidden="true"><path d="M12 4 7 9H3v6h4l5 5z"/></svg>
+              <label class="sr-only" for="vol">Volume</label>
+              <input class="ios-slider" id="vol" type="range" min="0" max="100" value="60" style="--pct:60%">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="color: var(--ios-label-secondary); flex:none;" aria-hidden="true"><path d="M12 4 7 9H3v6h4l5 5zM15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+            </span>
+          </div>
+          <div class="ios-cell ios-cell--static">
+            <span class="ios-cell__body"><span>Grid columns</span></span>
+            <span class="ios-cell__value" id="stepVal" aria-live="polite">4</span>
+            <span class="ios-stepper" role="group" aria-label="Grid columns">
+              <button type="button" id="stepDown" aria-label="Decrease">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+              </button>
+              <span class="ios-stepper__divider"></span>
+              <button type="button" id="stepUp" aria-label="Increase">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </span>
+          </div>
+          <div class="ios-cell ios-cell--static">
+            <span class="ios-cell__body">
+              <span>Uploading assets</span>
+              <span class="ios-progress" style="margin-top:8px;" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+                <span class="ios-progress__fill" style="width:68%"></span>
+              </span>
+            </span>
+          </div>
+          <div class="ios-cell ios-cell--static">
+            <span class="ios-spinner" aria-hidden="true"></span>
+            <span class="ios-cell__body"><span style="color: var(--ios-label-secondary);">Syncing…</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Presentation -->
+      <section class="ios-section">
+        <div class="ios-section__header">Presentation</div>
+        <div class="ios-group ios-group--plain">
+          <button class="ios-button ios-button--gray" id="showAlert" type="button">Show alert</button>
+          <button class="ios-button ios-button--gray" id="showSheet" type="button">Action sheet</button>
+        </div>
+        <div class="ios-section__footer">Alerts are 270pt wide with hairline-divided buttons; the cancel action carries the semibold weight. Action sheets detach Cancel into its own group.</div>
+      </section>
+
+      <!-- Badges -->
+      <section class="ios-section">
+        <div class="ios-section__header">Badges &amp; system colors</div>
+        <div class="ios-group ios-group--plain">
+          <span class="ios-badge">1</span>
+          <span class="ios-badge">12</span>
+          <span class="ios-badge" style="background: var(--ios-blue);">New</span>
+          <span style="display:flex; gap:8px; margin-inline-start:8px;">
+            <span style="width:24px;height:24px;border-radius:50%;background:var(--ios-red);" title="System Red"></span>
+            <span style="width:24px;height:24px;border-radius:50%;background:var(--ios-orange);" title="System Orange"></span>
+            <span style="width:24px;height:24px;border-radius:50%;background:var(--ios-green);" title="System Green"></span>
+            <span style="width:24px;height:24px;border-radius:50%;background:var(--ios-teal);" title="System Teal"></span>
+            <span style="width:24px;height:24px;border-radius:50%;background:var(--ios-blue);" title="System Blue"></span>
+            <span style="width:24px;height:24px;border-radius:50%;background:var(--ios-indigo);" title="System Indigo"></span>
+            <span style="width:24px;height:24px;border-radius:50%;background:var(--ios-purple);" title="System Purple"></span>
+          </span>
+        </div>
+        <div class="ios-section__footer">System colors shift between light and dark appearance — System Blue moves from #007AFF to #0A84FF so it holds contrast on black.</div>
+      </section>
+
+    </div>
+
+    <!-- ===================== TAB BAR ===================== -->
+    <nav class="ios-tabbar" aria-label="Main">
+      <button class="ios-tab" type="button" aria-current="page">
+        <span class="ios-tab__icon-wrap">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 3 10v11h6v-6h6v6h6V10z"/></svg>
+        </span>
+        <span class="ios-tab__label">Library</span>
+      </button>
+      <button class="ios-tab" type="button">
+        <span class="ios-tab__icon-wrap">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+        </span>
+        <span class="ios-tab__label">Search</span>
+      </button>
+      <button class="ios-tab" type="button">
+        <span class="ios-tab__icon-wrap">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="ios-tab__badge" aria-hidden="true">3</span>
+        </span>
+        <span class="ios-tab__label">Reviews</span>
+        <span class="sr-only">3 unread</span>
+      </button>
+      <button class="ios-tab" type="button">
+        <span class="ios-tab__icon-wrap">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </span>
+        <span class="ios-tab__label">Account</span>
+      </button>
+    </nav>
+
+    <!-- ===================== ALERT ===================== -->
+    <div class="ios-scrim" id="alertScrim">
+      <div class="ios-alert" role="alertdialog" aria-labelledby="alertTitle" aria-describedby="alertMsg" aria-modal="true">
+        <div class="ios-alert__content">
+          <h2 class="ios-alert__title" id="alertTitle">Delete “Dropdown”?</h2>
+          <p class="ios-alert__message" id="alertMsg">This component and its 3 revisions will be removed from the library. Projects already using it keep their copy.</p>
+        </div>
+        <div class="ios-alert__actions">
+          <button class="ios-alert__button ios-alert__button--default" type="button" data-alert-close>Cancel</button>
+          <button class="ios-alert__button ios-alert__button--destructive" type="button" data-alert-close>Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== ACTION SHEET ===================== -->
+    <div class="ios-sheet-scrim" id="sheetScrim">
+      <div class="ios-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <div class="ios-sheet__group">
+          <div class="ios-sheet__title" id="sheetTitle">This component is used in 14 projects.</div>
+          <button class="ios-sheet__button" type="button" data-sheet-close>Duplicate</button>
+          <button class="ios-sheet__button" type="button" data-sheet-close>Move to Archive</button>
+          <button class="ios-sheet__button ios-sheet__button--destructive" type="button" data-sheet-close>Delete Component</button>
+        </div>
+        <div class="ios-sheet__group">
+          <button class="ios-sheet__button ios-sheet__button--cancel" type="button" data-sheet-close>Cancel</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+
+  /* ---------- Appearance ---------- */
+  var themeBtn = document.getElementById('themeToggle');
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function appearance() { return root.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light'); }
+  function syncTheme() {
+    themeBtn.setAttribute('aria-label',
+      appearance() === 'dark' ? 'Switch to light appearance' : 'Switch to dark appearance');
+  }
+  themeBtn.addEventListener('click', function () {
+    root.setAttribute('data-theme', appearance() === 'dark' ? 'light' : 'dark');
+    syncTheme();
+    layoutSegmented();
+  });
+  mq.addEventListener('change', syncTheme);
+  syncTheme();
+
+  /* ---------- Nav bar hairline appears once content scrolls ---------- */
+  var scroll = document.getElementById('scroll');
+  var nav = document.getElementById('nav');
+  scroll.addEventListener('scroll', function () {
+    nav.dataset.scrolled = String(scroll.scrollTop > 4);
+  });
+
+  /* ---------- Segmented control: sliding thumb ---------- */
+  var seg = document.getElementById('segmented');
+  var segButtons = Array.prototype.slice.call(seg.querySelectorAll('button'));
+  var thumb = seg.querySelector('.ios-segmented__thumb');
+
+  function layoutSegmented() {
+    var active = seg.querySelector('[aria-selected="true"]') || segButtons[0];
+    thumb.style.width = active.offsetWidth + 'px';
+    thumb.style.transform = 'translateX(' + (active.offsetLeft - 2) + 'px)';
+  }
+  segButtons.forEach(function (b, i) {
+    b.addEventListener('click', function () {
+      segButtons.forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+      layoutSegmented();
+    });
+    b.addEventListener('keydown', function (e) {
+      var next = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+      if (next === null) return;
+      e.preventDefault();
+      var target = segButtons[(next + segButtons.length) % segButtons.length];
+      segButtons.forEach(function (x) { x.setAttribute('aria-selected', String(x === target)); });
+      target.focus();
+      layoutSegmented();
+    });
+  });
+  layoutSegmented();
+  window.addEventListener('resize', layoutSegmented);
+
+  /* ---------- Slider fill tracks the value ---------- */
+  var vol = document.getElementById('vol');
+  vol.addEventListener('input', function () {
+    vol.style.setProperty('--pct', vol.value + '%');
+  });
+
+  /* ---------- Stepper ---------- */
+  var stepVal = document.getElementById('stepVal');
+  var count = 4;
+  function renderStep() {
+    stepVal.textContent = String(count);
+    document.getElementById('stepDown').disabled = count <= 1;
+    document.getElementById('stepUp').disabled = count >= 8;
+  }
+  document.getElementById('stepDown').addEventListener('click', function () {
+    if (count > 1) { count--; renderStep(); }
+  });
+  document.getElementById('stepUp').addEventListener('click', function () {
+    if (count < 8) { count++; renderStep(); }
+  });
+  renderStep();
+
+  /* ---------- Single-select list ---------- */
+  document.querySelectorAll('[data-select]').forEach(function (cell, _, all) {
+    cell.addEventListener('click', function () {
+      all.forEach(function (c) {
+        var on = c === cell;
+        c.setAttribute('aria-checked', String(on));
+        c.querySelector('.ios-cell__check').style.visibility = on ? 'visible' : 'hidden';
+      });
+    });
+  });
+
+  /* ---------- Alert & action sheet: focus is moved and restored ---------- */
+  var alertScrim = document.getElementById('alertScrim');
+  var sheetScrim = document.getElementById('sheetScrim');
+  var lastFocus = null;
+
+  function openOverlay(scrim) {
+    lastFocus = document.activeElement;
+    scrim.dataset.open = 'true';
+    var first = scrim.querySelector('button');
+    if (first) first.focus();
+  }
+  function closeOverlay(scrim) {
+    scrim.dataset.open = 'false';
+    if (lastFocus) lastFocus.focus();
+  }
+
+  document.getElementById('showAlert').addEventListener('click', function () { openOverlay(alertScrim); });
+  document.getElementById('showSheet').addEventListener('click', function () { openOverlay(sheetScrim); });
+  alertScrim.querySelectorAll('[data-alert-close]').forEach(function (b) {
+    b.addEventListener('click', function () { closeOverlay(alertScrim); });
+  });
+  sheetScrim.querySelectorAll('[data-sheet-close]').forEach(function (b) {
+    b.addEventListener('click', function () { closeOverlay(sheetScrim); });
+  });
+  sheetScrim.addEventListener('click', function (e) {
+    if (e.target === sheetScrim) closeOverlay(sheetScrim);
+  });
+
+  /* ---------- Context menu ---------- */
+  var menuBtn = document.getElementById('menuBtn');
+  var ctxMenu = document.getElementById('ctxMenu');
+  function closeMenu() {
+    ctxMenu.hidden = true;
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
+  menuBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = menuBtn.getAttribute('aria-expanded') === 'true';
+    ctxMenu.hidden = open;
+    menuBtn.setAttribute('aria-expanded', String(!open));
+    if (!open) ctxMenu.querySelector('button').focus();
+  });
+  ctxMenu.addEventListener('click', function (e) {
+    if (e.target.closest('button')) { closeMenu(); menuBtn.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!ctxMenu.hidden && !ctxMenu.contains(e.target)) closeMenu();
+  });
+
+  /* ---------- Escape closes whatever is open ---------- */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!ctxMenu.hidden) { closeMenu(); menuBtn.focus(); }
+    if (alertScrim.dataset.open === 'true') closeOverlay(alertScrim);
+    if (sheetScrim.dataset.open === 'true') closeOverlay(sheetScrim);
+  });
+})();
+</script>

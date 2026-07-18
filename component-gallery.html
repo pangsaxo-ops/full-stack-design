@@ -1,0 +1,1088 @@
+<title>Component Gallery — Tailwind CSS</title>
+
+<style>
+/* ============================================================
+   1. TOKENS
+   ============================================================ */
+:root {
+  color-scheme: light;
+
+  --bg:          #F7F9F9;
+  --surface:     #FFFFFF;
+  --surface-2:   #EFF3F4;
+  --border:      #D7E0E2;
+  --border-strong:#B9C7CB;
+
+  --text:        #12242A;
+  --text-muted:  #55686E;
+  --text-faint:  #7C8E94;
+
+  --accent:      #0B6E7F;
+  --accent-hover:#085764;
+  --accent-soft: #DDF0F3;
+  --accent-text: #FFFFFF;
+
+  --success:     #1A7F4B;
+  --success-soft:#DEF3E7;
+  --warning:     #A6690A;
+  --warning-soft:#FAEED6;
+  --danger:      #B3261E;
+  --danger-soft: #FBE4E2;
+
+  --ring:        #0B6E7F;
+
+  --r-sm: 4px;
+  --r:    6px;
+  --r-lg: 10px;
+  --r-full: 999px;
+
+  --shadow-sm: 0 1px 2px rgb(18 36 42 / .06);
+  --shadow:    0 1px 3px rgb(18 36 42 / .08), 0 4px 12px rgb(18 36 42 / .05);
+  --shadow-lg: 0 8px 32px rgb(18 36 42 / .14);
+
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg:          #0C1518;
+    --surface:     #122328;
+    --surface-2:   #1A2E34;
+    --border:      #264047;
+    --border-strong:#38585F;
+
+    --text:        #E6EEF0;
+    --text-muted:  #93A8AE;
+    --text-faint:  #6E858C;
+
+    --accent:      #4FC3D4;
+    --accent-hover:#7BD6E3;
+    --accent-soft: #10333B;
+    --accent-text: #06181D;
+
+    --success:     #3FBE7C;
+    --success-soft:#0E2A1E;
+    --warning:     #E0A93B;
+    --warning-soft:#2C2312;
+    --danger:      #F0837A;
+    --danger-soft: #331715;
+
+    --ring:        #4FC3D4;
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / .4);
+    --shadow:    0 1px 3px rgb(0 0 0 / .5), 0 4px 12px rgb(0 0 0 / .35);
+    --shadow-lg: 0 8px 32px rgb(0 0 0 / .6);
+  }
+}
+
+/* Explicit toggle must beat the media query in both directions */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg:          #0C1518;
+  --surface:     #122328;
+  --surface-2:   #1A2E34;
+  --border:      #264047;
+  --border-strong:#38585F;
+
+  --text:        #E6EEF0;
+  --text-muted:  #93A8AE;
+  --text-faint:  #6E858C;
+
+  --accent:      #4FC3D4;
+  --accent-hover:#7BD6E3;
+  --accent-soft: #10333B;
+  --accent-text: #06181D;
+
+  --success:     #3FBE7C;
+  --success-soft:#0E2A1E;
+  --warning:     #E0A93B;
+  --warning-soft:#2C2312;
+  --danger:      #F0837A;
+  --danger-soft: #331715;
+
+  --ring:        #4FC3D4;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / .4);
+  --shadow:    0 1px 3px rgb(0 0 0 / .5), 0 4px 12px rgb(0 0 0 / .35);
+  --shadow-lg: 0 8px 32px rgb(0 0 0 / .6);
+}
+
+/* ============================================================
+   2. BASE
+   ============================================================ */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+  font-weight: 650;
+}
+h1 { font-size: 1.9rem; line-height: 1.15; letter-spacing: -0.03em; }
+h2 { font-size: 1.25rem; line-height: 1.25; }
+h3 { font-size: 0.95rem; }
+p  { margin: 0; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+code, kbd { font-family: var(--mono); font-size: 0.82em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   3. PAGE SHELL
+   ============================================================ */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 1.5rem;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.masthead__mark {
+  display: grid;
+  place-items: center;
+  width: 26px; height: 26px;
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  flex: none;
+}
+.masthead__title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.masthead__meta {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--text-faint);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.masthead__spacer { margin-left: auto; }
+
+.shell {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 3rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 6rem;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .rail { position: static; }
+}
+
+/* Left rail — table of contents */
+.rail {
+  position: sticky;
+  top: 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+.rail__label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  padding: 0 0.5rem 0.5rem;
+}
+.rail a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: var(--r);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: background 120ms ease, color 120ms ease;
+}
+.rail a:hover { background: var(--surface-2); color: var(--text); }
+.rail a .rail__n {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.intro { display: flex; flex-direction: column; gap: 0.875rem; margin-bottom: 3.5rem; max-width: 62ch; }
+.intro p { color: var(--text-muted); }
+
+/* Section blocks */
+.stack { display: flex; flex-direction: column; gap: 3.5rem; }
+
+.section { display: flex; flex-direction: column; gap: 1rem; scroll-margin-top: 5rem; }
+.section__head { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+.section__desc { color: var(--text-muted); font-size: 0.9rem; max-width: 62ch; }
+
+.tag {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--text-faint);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 0.1rem 0.4rem;
+  white-space: nowrap;
+}
+
+/* Preview panel — where specimens sit */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-sm);
+}
+.panel--stack { flex-direction: column; align-items: stretch; gap: 1rem; }
+.panel--grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items: start;
+}
+.panel--flush { padding: 0; overflow: hidden; }
+
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.col { display: flex; flex-direction: column; gap: 0.5rem; }
+
+/* ============================================================
+   4. COMPONENTS
+   ============================================================ */
+
+/* --- Button --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--r);
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 550;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+.btn--primary   { background: var(--accent); color: var(--accent-text); }
+.btn--primary:hover:not(:disabled)   { background: var(--accent-hover); }
+.btn--secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+.btn--secondary:hover:not(:disabled) { background: var(--surface-2); }
+.btn--ghost     { background: transparent; color: var(--text-muted); }
+.btn--ghost:hover:not(:disabled)     { background: var(--surface-2); color: var(--text); }
+.btn--danger    { background: var(--danger); color: #fff; }
+:root[data-theme="dark"] .btn--danger { color: #2A0B08; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn--danger { color: #2A0B08; } }
+.btn--danger:hover:not(:disabled) { filter: brightness(1.08); }
+
+.btn--sm { padding: 0.25rem 0.6rem; font-size: 0.8rem; }
+.btn--lg { padding: 0.6rem 1.15rem; font-size: 0.95rem; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* --- Badge --- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--r-full);
+  font-size: 0.75rem;
+  font-weight: 550;
+  line-height: 1.5;
+  border: 1px solid transparent;
+}
+.badge--neutral { background: var(--surface-2); color: var(--text-muted); border-color: var(--border); }
+.badge--accent  { background: var(--accent-soft);  color: var(--accent);  border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+.badge--success { background: var(--success-soft); color: var(--success); border-color: color-mix(in srgb, var(--success) 30%, transparent); }
+.badge--warning { background: var(--warning-soft); color: var(--warning); border-color: color-mix(in srgb, var(--warning) 30%, transparent); }
+.badge--danger  { background: var(--danger-soft);  color: var(--danger);  border-color: color-mix(in srgb, var(--danger) 30%, transparent); }
+.badge__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+
+/* --- Alert --- */
+.alert {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--r);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 0.875rem;
+  width: 100%;
+}
+.alert__icon { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+.alert__body { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.alert__title { font-weight: 600; }
+.alert__text  { color: var(--text-muted); }
+.alert--info    { background: var(--accent-soft);  border-color: color-mix(in srgb, var(--accent) 28%, transparent); }
+.alert--info .alert__icon { color: var(--accent); }
+.alert--success { background: var(--success-soft); border-color: color-mix(in srgb, var(--success) 28%, transparent); }
+.alert--success .alert__icon { color: var(--success); }
+.alert--warning { background: var(--warning-soft); border-color: color-mix(in srgb, var(--warning) 28%, transparent); }
+.alert--warning .alert__icon { color: var(--warning); }
+.alert--danger  { background: var(--danger-soft);  border-color: color-mix(in srgb, var(--danger) 28%, transparent); }
+.alert--danger .alert__icon { color: var(--danger); }
+
+/* --- Form controls --- */
+.field { display: flex; flex-direction: column; gap: 0.3rem; }
+.label { font-size: 0.8rem; font-weight: 550; }
+.hint  { font-size: 0.78rem; color: var(--text-muted); }
+.hint--error { color: var(--danger); }
+
+.input, .select, .textarea {
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.input::placeholder, .textarea::placeholder { color: var(--text-faint); }
+.input:hover, .select:hover, .textarea:hover { border-color: var(--text-faint); }
+.input:focus, .select:focus, .textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.input:disabled { background: var(--surface-2); color: var(--text-faint); cursor: not-allowed; }
+.input[aria-invalid="true"] { border-color: var(--danger); }
+.input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 22%, transparent); }
+.textarea { resize: vertical; min-height: 76px; }
+.select { appearance: none; padding-right: 2rem; background-image: none; }
+
+.check { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.875rem; cursor: pointer; }
+.check input { accent-color: var(--accent); width: 16px; height: 16px; margin: 3px 0 0; flex: none; }
+
+/* Switch */
+.switch { display: inline-flex; align-items: center; gap: 0.6rem; cursor: pointer; font-size: 0.875rem; }
+.switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.switch__track {
+  width: 38px; height: 22px; flex: none;
+  border-radius: var(--r-full);
+  background: var(--border-strong);
+  padding: 3px;
+  transition: background 140ms ease;
+}
+.switch__thumb {
+  display: block;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: transform 140ms ease;
+}
+.switch input:checked + .switch__track { background: var(--accent); }
+.switch input:checked + .switch__track .switch__thumb { transform: translateX(16px); }
+.switch input:focus-visible + .switch__track { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* --- Card --- */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+.card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+.card__text { color: var(--text-muted); font-size: 0.875rem; }
+.card__foot { display: flex; align-items: center; gap: 0.5rem; padding-top: 0.35rem; }
+
+/* Stat card */
+.stat { display: flex; flex-direction: column; gap: 0.3rem; padding: 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); }
+.stat__label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
+.stat__value { font-size: 1.6rem; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stat__delta { font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.stat__delta--up   { color: var(--success); }
+.stat__delta--down { color: var(--danger); }
+
+/* --- Avatar --- */
+.avatar {
+  display: grid; place-items: center;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  flex: none;
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.avatar--sm { width: 26px; height: 26px; font-size: 0.68rem; }
+.avatar--lg { width: 48px; height: 48px; font-size: 1rem; }
+.avatar-group { display: flex; }
+.avatar-group .avatar { margin-left: -8px; border: 2px solid var(--surface); }
+.avatar-group .avatar:first-child { margin-left: 0; }
+
+/* --- Table --- */
+.table-wrap { overflow-x: auto; width: 100%; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.875rem; min-width: 480px; }
+.table th, .table td { text-align: left; padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); }
+.table th {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  font-weight: 500;
+  background: var(--surface-2);
+}
+.table tbody tr:last-child td { border-bottom: 0; }
+.table tbody tr:hover { background: var(--surface-2); }
+.table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* --- Tabs --- */
+.tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--border); width: 100%; overflow-x: auto; }
+.tab {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 550;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 120ms ease, border-color 120ms ease;
+}
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.tabpanel { padding-top: 1rem; font-size: 0.875rem; color: var(--text-muted); }
+.tabpanel[hidden] { display: none; }
+
+/* --- Modal --- */
+.modal::backdrop { background: rgb(6 20 24 / .55); backdrop-filter: blur(2px); }
+.modal {
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  max-width: 420px;
+  width: calc(100% - 2rem);
+}
+.modal__body { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.25rem; }
+.modal__foot { display: flex; justify-content: flex-end; gap: 0.5rem; padding: 0.875rem 1.25rem; background: var(--surface-2); border-top: 1px solid var(--border); border-radius: 0 0 var(--r-lg) var(--r-lg); }
+
+/* --- Skeleton --- */
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 25%, color-mix(in srgb, var(--surface-2) 55%, var(--border)) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: var(--r-sm);
+  height: 12px;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* --- Pagination --- */
+.pagination { display: flex; align-items: center; gap: 0.25rem; }
+.page-btn {
+  min-width: 32px; height: 32px;
+  display: grid; place-items: center;
+  padding: 0 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+.page-btn:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
+.page-btn[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* --- Empty state --- */
+.empty { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; padding: 2.25rem 1rem; text-align: center; width: 100%; }
+.empty__icon { color: var(--text-faint); }
+.empty__text { color: var(--text-muted); font-size: 0.875rem; max-width: 34ch; }
+
+/* --- Toast --- */
+.toast {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.875rem;
+  opacity: 0;
+  transition: opacity 180ms ease, translate 180ms ease;
+  pointer-events: none;
+}
+.toast[data-open="true"] { opacity: 1; translate: -50% -6px; }
+
+/* --- Theme toggle --- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.theme-toggle:hover { background: var(--surface-2); color: var(--text); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+</style>
+
+<header class="masthead">
+  <span class="masthead__mark" aria-hidden="true">C</span>
+  <div>
+    <div class="masthead__title">Component Gallery</div>
+    <div class="masthead__meta">Tailwind CSS · 12 components</div>
+  </div>
+  <div class="masthead__spacer"></div>
+  <button class="theme-toggle" id="themeToggle" type="button">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+    </svg>
+    <span id="themeLabel">Light</span>
+  </button>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="Components">
+    <div class="rail__label">Components</div>
+    <a href="#buttons">Button <span class="rail__n">4</span></a>
+    <a href="#badges">Badge <span class="rail__n">5</span></a>
+    <a href="#alerts">Alert <span class="rail__n">4</span></a>
+    <a href="#inputs">Input <span class="rail__n">5</span></a>
+    <a href="#toggles">Checkbox &amp; Switch <span class="rail__n">2</span></a>
+    <a href="#cards">Card <span class="rail__n">2</span></a>
+    <a href="#avatars">Avatar <span class="rail__n">3</span></a>
+    <a href="#tabs">Tabs <span class="rail__n">3</span></a>
+    <a href="#table">Table <span class="rail__n">1</span></a>
+    <a href="#pagination">Pagination <span class="rail__n">1</span></a>
+    <a href="#modal">Modal &amp; Toast <span class="rail__n">2</span></a>
+    <a href="#states">Loading &amp; Empty <span class="rail__n">2</span></a>
+  </nav>
+
+  <main>
+    <div class="intro">
+      <h1>Component Gallery</h1>
+      <p>ชุด component พื้นฐานสำหรับงาน UI — สร้างจาก design token ชุดเดียว (สี, ระยะห่าง, มุมโค้ง, เงา) ทุกตัวรองรับทั้งโหมดสว่างและมืด โดยสลับเฉพาะค่า token ไม่ได้เขียนสไตล์ซ้ำสองชุด</p>
+      <p>ทุก component มีสถานะ hover, focus และ disabled ครบ — focus ring มองเห็นชัดเมื่อใช้คีย์บอร์ด ลองกด <kbd>Tab</kbd> ดูได้</p>
+    </div>
+
+    <div class="stack">
+
+      <!-- Button -->
+      <section class="section" id="buttons">
+        <div class="section__head">
+          <h2>Button</h2>
+          <span class="tag">.btn</span>
+        </div>
+        <p class="section__desc">ปุ่มหลักหนึ่งตัวต่อหนึ่งหน้าจอ ที่เหลือใช้ secondary หรือ ghost เพื่อไม่ให้แย่งความสนใจกัน</p>
+        <div class="panel">
+          <button class="btn btn--primary" type="button">บันทึก</button>
+          <button class="btn btn--secondary" type="button">ยกเลิก</button>
+          <button class="btn btn--ghost" type="button">ดูรายละเอียด</button>
+          <button class="btn btn--danger" type="button">ลบทิ้ง</button>
+          <button class="btn btn--secondary" type="button" disabled>ปิดใช้งาน</button>
+        </div>
+        <div class="panel">
+          <button class="btn btn--primary btn--sm" type="button">Small</button>
+          <button class="btn btn--primary" type="button">Default</button>
+          <button class="btn btn--primary btn--lg" type="button">Large</button>
+          <button class="btn btn--secondary" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            ดาวน์โหลด
+          </button>
+        </div>
+      </section>
+
+      <!-- Badge -->
+      <section class="section" id="badges">
+        <div class="section__head">
+          <h2>Badge</h2>
+          <span class="tag">.badge</span>
+        </div>
+        <p class="section__desc">สีบอกสถานะแยกจากสี accent ของแบรนด์ — เขียวคือสำเร็จ เหลืองคือรอ แดงคือมีปัญหา ไม่เอาไปใช้ตกแต่ง</p>
+        <div class="panel">
+          <span class="badge badge--neutral">ร่าง</span>
+          <span class="badge badge--accent">ใหม่</span>
+          <span class="badge badge--success"><span class="badge__dot"></span>ใช้งานอยู่</span>
+          <span class="badge badge--warning"><span class="badge__dot"></span>รออนุมัติ</span>
+          <span class="badge badge--danger"><span class="badge__dot"></span>ล้มเหลว</span>
+        </div>
+      </section>
+
+      <!-- Alert -->
+      <section class="section" id="alerts">
+        <div class="section__head">
+          <h2>Alert</h2>
+          <span class="tag">.alert</span>
+        </div>
+        <p class="section__desc">ข้อความ error ต้องบอกว่าเกิดอะไรขึ้นและแก้ยังไง ไม่ใช่แค่บอกว่าผิด</p>
+        <div class="panel panel--stack">
+          <div class="alert alert--info">
+            <svg class="alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+            <div class="alert__body">
+              <div class="alert__title">มีเวอร์ชันใหม่</div>
+              <div class="alert__text">v2.4 พร้อมใช้งานแล้ว รีเฟรชหน้าเพื่ออัปเดต</div>
+            </div>
+          </div>
+          <div class="alert alert--success" role="status">
+            <svg class="alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <div class="alert__body">
+              <div class="alert__title">บันทึกเรียบร้อย</div>
+              <div class="alert__text">การเปลี่ยนแปลงถูกเผยแพร่แล้วเมื่อ 13:42 น.</div>
+            </div>
+          </div>
+          <div class="alert alert--warning">
+            <svg class="alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3zM12 9v5M12 17h.01"/></svg>
+            <div class="alert__body">
+              <div class="alert__title">พื้นที่เก็บข้อมูลใกล้เต็ม</div>
+              <div class="alert__text">ใช้ไปแล้ว 92% จาก 50 GB — ลบไฟล์เก่าหรืออัปเกรดแพ็กเกจก่อนถึงขีดจำกัด</div>
+            </div>
+          </div>
+          <div class="alert alert--danger" role="alert">
+            <svg class="alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+            <div class="alert__body">
+              <div class="alert__title">อัปโหลดไม่สำเร็จ</div>
+              <div class="alert__text">ไฟล์ใหญ่เกิน 25 MB — ย่อขนาดไฟล์แล้วลองใหม่อีกครั้ง</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Input -->
+      <section class="section" id="inputs">
+        <div class="section__head">
+          <h2>Input</h2>
+          <span class="tag">.input .select .textarea</span>
+        </div>
+        <p class="section__desc">ทุกช่องมี <code>&lt;label&gt;</code> ผูกด้วย <code>for</code> จริง — placeholder ไม่ใช่ label เพราะหายไปทันทีที่เริ่มพิมพ์</p>
+        <div class="panel panel--grid">
+          <div class="field">
+            <label class="label" for="f-name">ชื่อโปรเจกต์</label>
+            <input class="input" id="f-name" type="text" placeholder="เช่น Design System">
+          </div>
+          <div class="field">
+            <label class="label" for="f-email">อีเมล</label>
+            <input class="input" id="f-email" type="email" value="ping@example" aria-invalid="true" aria-describedby="f-email-err">
+            <span class="hint hint--error" id="f-email-err">อีเมลต้องมีโดเมน เช่น ping@example.com</span>
+          </div>
+          <div class="field">
+            <label class="label" for="f-role">สิทธิ์การเข้าถึง</label>
+            <select class="select" id="f-role">
+              <option>ผู้ดูแลระบบ</option>
+              <option selected>แก้ไขได้</option>
+              <option>ดูอย่างเดียว</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="f-locked">รหัสโปรเจกต์</label>
+            <input class="input" id="f-locked" type="text" value="PRJ-8842" disabled>
+            <span class="hint">ระบบสร้างให้อัตโนมัติ แก้ไขไม่ได้</span>
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label class="label" for="f-note">คำอธิบาย</label>
+            <textarea class="textarea" id="f-note" placeholder="อธิบายสั้นๆ ว่าโปรเจกต์นี้ทำอะไร"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Checkbox & Switch -->
+      <section class="section" id="toggles">
+        <div class="section__head">
+          <h2>Checkbox &amp; Switch</h2>
+          <span class="tag">.check .switch</span>
+        </div>
+        <p class="section__desc">Checkbox ใช้กับสิ่งที่ต้องกดยืนยันทีหลัง, Switch ใช้กับสิ่งที่มีผลทันที</p>
+        <div class="panel panel--stack">
+          <label class="check">
+            <input type="checkbox" checked>
+            <span>ส่งอีเมลสรุปรายสัปดาห์</span>
+          </label>
+          <label class="check">
+            <input type="checkbox">
+            <span>อนุญาตให้สมาชิกในทีมเชิญคนอื่นเข้าโปรเจกต์ได้</span>
+          </label>
+          <hr style="border:0;border-top:1px solid var(--border);width:100%;margin:0.25rem 0;">
+          <label class="switch">
+            <input type="checkbox" checked>
+            <span class="switch__track"><span class="switch__thumb"></span></span>
+            <span>เผยแพร่โปรเจกต์เป็นสาธารณะ</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox">
+            <span class="switch__track"><span class="switch__thumb"></span></span>
+            <span>เปิดใช้การยืนยันตัวตนสองชั้น</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Card -->
+      <section class="section" id="cards">
+        <div class="section__head">
+          <h2>Card</h2>
+          <span class="tag">.card .stat</span>
+        </div>
+        <p class="section__desc">Stat card แสดงสรุปก่อนรายละเอียด — ตัวเลขใช้ <code>tabular-nums</code> เพื่อให้หลักตรงกันทุกแถว</p>
+        <div class="panel panel--grid">
+          <div class="stat">
+            <div class="stat__label">ผู้ใช้งานรายเดือน</div>
+            <div class="stat__value">18,204</div>
+            <div class="stat__delta stat__delta--up">▲ 12.4% จากเดือนก่อน</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">อัตราคงอยู่</div>
+            <div class="stat__value">64.2%</div>
+            <div class="stat__delta stat__delta--down">▼ 3.1% จากเดือนก่อน</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">เวลาตอบสนองเฉลี่ย</div>
+            <div class="stat__value">128 ms</div>
+            <div class="stat__delta stat__delta--up">▲ ดีขึ้น 9 ms</div>
+          </div>
+        </div>
+        <div class="panel panel--grid">
+          <article class="card">
+            <div class="card__head">
+              <h3>Design System</h3>
+              <span class="badge badge--success"><span class="badge__dot"></span>ใช้งานอยู่</span>
+            </div>
+            <p class="card__text">ไลบรารี component กลางสำหรับทุกทีม รวม token, ไอคอน และแนวทางการใช้งาน</p>
+            <div class="card__foot">
+              <div class="avatar-group">
+                <span class="avatar avatar--sm">นก</span>
+                <span class="avatar avatar--sm">ปอ</span>
+                <span class="avatar avatar--sm">มด</span>
+              </div>
+              <span class="hint">อัปเดต 2 ชั่วโมงที่แล้ว</span>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__head">
+              <h3>Marketing Site</h3>
+              <span class="badge badge--warning"><span class="badge__dot"></span>รออนุมัติ</span>
+            </div>
+            <p class="card__text">หน้าเว็บใหม่สำหรับแคมเปญไตรมาส 3 รอฝ่ายกฎหมายตรวจข้อความก่อนขึ้นจริง</p>
+            <div class="card__foot">
+              <button class="btn btn--secondary btn--sm" type="button">เปิดดู</button>
+              <button class="btn btn--ghost btn--sm" type="button">แชร์</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Avatar -->
+      <section class="section" id="avatars">
+        <div class="section__head">
+          <h2>Avatar</h2>
+          <span class="tag">.avatar</span>
+        </div>
+        <p class="section__desc">ใช้อักษรย่อเป็น fallback เสมอ เพราะรูปโปรไฟล์โหลดไม่ติดได้ตลอด</p>
+        <div class="panel">
+          <span class="avatar avatar--sm">ก</span>
+          <span class="avatar">นก</span>
+          <span class="avatar avatar--lg">ปอ</span>
+          <div class="avatar-group" style="margin-left:0.75rem;">
+            <span class="avatar">นก</span>
+            <span class="avatar">ปอ</span>
+            <span class="avatar">มด</span>
+            <span class="avatar">+5</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabs -->
+      <section class="section" id="tabs">
+        <div class="section__head">
+          <h2>Tabs</h2>
+          <span class="tag">.tabs role="tablist"</span>
+        </div>
+        <p class="section__desc">ใช้ลูกศรซ้าย/ขวาเลื่อนระหว่างแท็บได้ตามมาตรฐาน ARIA — ไม่ใช่แค่คลิกอย่างเดียว</p>
+        <div class="panel panel--stack">
+          <div class="tabs" role="tablist" aria-label="รายละเอียดโปรเจกต์">
+            <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" type="button">ภาพรวม</button>
+            <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" type="button">กิจกรรม</button>
+            <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" type="button">ตั้งค่า</button>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">
+            โปรเจกต์นี้มีสมาชิก 8 คน และ component ที่เผยแพร่แล้ว 42 ตัว เวอร์ชันล่าสุดคือ v2.4.1 เผยแพร่เมื่อวานนี้
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>
+            ปอแก้ไข <strong>Button</strong> เมื่อ 2 ชั่วโมงที่แล้ว · มดเพิ่ม <strong>Skeleton</strong> เมื่อวานนี้ · นกอัปเดต token สีเมื่อ 3 วันก่อน
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden>
+            ตั้งค่าการมองเห็น สิทธิ์ของสมาชิก และการเชื่อมต่อกับ Figma ได้จากหน้านี้
+          </div>
+        </div>
+      </section>
+
+      <!-- Table -->
+      <section class="section" id="table">
+        <div class="section__head">
+          <h2>Table</h2>
+          <span class="tag">.table</span>
+        </div>
+        <p class="section__desc">ตารางอยู่ในกล่องที่เลื่อนแนวนอนได้เอง หน้าเว็บทั้งหน้าจึงไม่เลื่อนออกข้าง</p>
+        <div class="panel panel--flush">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">Component</th>
+                  <th scope="col">สถานะ</th>
+                  <th scope="col">ผู้ดูแล</th>
+                  <th scope="col" class="num">การใช้งาน</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Button</code></td>
+                  <td><span class="badge badge--success"><span class="badge__dot"></span>เสถียร</span></td>
+                  <td>ปอ</td>
+                  <td class="num">1,284</td>
+                </tr>
+                <tr>
+                  <td><code>DatePicker</code></td>
+                  <td><span class="badge badge--warning"><span class="badge__dot"></span>ทดลอง</span></td>
+                  <td>มด</td>
+                  <td class="num">96</td>
+                </tr>
+                <tr>
+                  <td><code>Dropdown</code></td>
+                  <td><span class="badge badge--danger"><span class="badge__dot"></span>เลิกใช้</span></td>
+                  <td>นก</td>
+                  <td class="num">7</td>
+                </tr>
+                <tr>
+                  <td><code>Toast</code></td>
+                  <td><span class="badge badge--success"><span class="badge__dot"></span>เสถียร</span></td>
+                  <td>ปอ</td>
+                  <td class="num">412</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pagination -->
+      <section class="section" id="pagination">
+        <div class="section__head">
+          <h2>Pagination</h2>
+          <span class="tag">.pagination</span>
+        </div>
+        <p class="section__desc">หน้าปัจจุบันบอกด้วย <code>aria-current="page"</code> ไม่ใช่แค่สีพื้นหลัง</p>
+        <div class="panel" style="justify-content: space-between;">
+          <span class="hint">แสดง 1–10 จาก 84 รายการ</span>
+          <nav class="pagination" aria-label="เลื่อนหน้า">
+            <button class="page-btn" type="button" disabled aria-label="หน้าก่อนหน้า">‹</button>
+            <button class="page-btn" type="button" aria-current="page">1</button>
+            <button class="page-btn" type="button">2</button>
+            <button class="page-btn" type="button">3</button>
+            <span class="page-btn" style="border:0;background:none;cursor:default;">…</span>
+            <button class="page-btn" type="button">9</button>
+            <button class="page-btn" type="button" aria-label="หน้าถัดไป">›</button>
+          </nav>
+        </div>
+      </section>
+
+      <!-- Modal & Toast -->
+      <section class="section" id="modal">
+        <div class="section__head">
+          <h2>Modal &amp; Toast</h2>
+          <span class="tag">&lt;dialog&gt;</span>
+        </div>
+        <p class="section__desc">ใช้ <code>&lt;dialog&gt;</code> ของเบราว์เซอร์เอง ได้ focus trap และปิดด้วย <kbd>Esc</kbd> มาให้ฟรี</p>
+        <div class="panel">
+          <button class="btn btn--secondary" id="openModal" type="button">เปิด Modal</button>
+          <button class="btn btn--secondary" id="showToast" type="button">แสดง Toast</button>
+        </div>
+      </section>
+
+      <!-- Loading & Empty -->
+      <section class="section" id="states">
+        <div class="section__head">
+          <h2>Loading &amp; Empty</h2>
+          <span class="tag">.skeleton .empty</span>
+        </div>
+        <p class="section__desc">Skeleton ควรมีรูปร่างใกล้เคียงเนื้อหาจริง เพื่อไม่ให้ layout กระโดดตอนโหลดเสร็จ</p>
+        <div class="panel panel--grid">
+          <div class="card" aria-busy="true">
+            <div class="row">
+              <div class="skeleton" style="width:36px;height:36px;border-radius:50%;flex:none;"></div>
+              <div class="col" style="flex:1;">
+                <div class="skeleton" style="width:55%;"></div>
+                <div class="skeleton" style="width:35%;height:10px;"></div>
+              </div>
+            </div>
+            <div class="skeleton" style="width:100%;"></div>
+            <div class="skeleton" style="width:82%;"></div>
+            <span class="sr-only">กำลังโหลดข้อมูล</span>
+          </div>
+          <div class="card">
+            <div class="empty">
+              <svg class="empty__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 7h18v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zM3 7l2-4h14l2 4M9 12h6"/>
+              </svg>
+              <h3>ยังไม่มี component ในโฟลเดอร์นี้</h3>
+              <p class="empty__text">สร้าง component ตัวแรก หรือลากจากไลบรารีกลางเข้ามาก็ได้</p>
+              <button class="btn btn--primary btn--sm" type="button" style="margin-top:0.4rem;">สร้าง component</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<dialog class="modal" id="demoModal" aria-labelledby="modalTitle">
+  <div class="modal__body">
+    <h3 id="modalTitle">ลบโปรเจกต์ Marketing Site?</h3>
+    <p class="card__text">component 12 ตัวและประวัติการแก้ไขทั้งหมดจะถูกลบถาวร กู้คืนไม่ได้</p>
+  </div>
+  <div class="modal__foot">
+    <button class="btn btn--secondary" value="cancel" type="button" data-close>ยกเลิก</button>
+    <button class="btn btn--danger" type="button" data-close>ลบถาวร</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+  <span>เผยแพร่ Design System v2.4 แล้ว</span>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* --- Theme toggle: stamps data-theme, which overrides the media query --- */
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  var label = document.getElementById('themeLabel');
+
+  function currentTheme() {
+    return root.getAttribute('data-theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  }
+  function syncLabel() {
+    label.textContent = currentTheme() === 'dark' ? 'Dark' : 'Light';
+  }
+  toggle.addEventListener('click', function () {
+    root.setAttribute('data-theme', currentTheme() === 'dark' ? 'light' : 'dark');
+    syncLabel();
+  });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncLabel);
+  syncLabel();
+
+  /* --- Tabs: click plus arrow-key roving tabindex --- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+
+  function selectTab(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    tab.focus();
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { selectTab(tab); });
+    tab.addEventListener('keydown', function (e) {
+      var next = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+      if (next === null) return;
+      e.preventDefault();
+      selectTab(tabs[(next + tabs.length) % tabs.length]);
+    });
+  });
+
+  /* --- Modal --- */
+  var modal = document.getElementById('demoModal');
+  document.getElementById('openModal').addEventListener('click', function () {
+    modal.showModal();
+  });
+  modal.querySelectorAll('[data-close]').forEach(function (btn) {
+    btn.addEventListener('click', function () { modal.close(); });
+  });
+
+  /* --- Toast --- */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  document.getElementById('showToast').addEventListener('click', function () {
+    toast.dataset.open = 'true';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.dataset.open = 'false'; }, 3000);
+  });
+})();
+</script>
